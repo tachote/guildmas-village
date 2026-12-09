@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10152f">
+  <meta name="description" content="A little gingerbread village under a powdered-sugar snowfall.">
+  <link rel="icon" href="data:,">
+  <title>Gingerbread Village · Guildmas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <main class="village" id="village" aria-labelledby="village-title">
+    <svg class="palette" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Shared ink, frosting and lantern-light palette. -->
+        <radialGradient id="moon-halo">
+          <stop stop-color="#ffe4ab" stop-opacity=".48"/>
+          <stop offset=".32" stop-color="#ffcda3" stop-opacity=".19"/>
+          <stop offset="1" stop-color="#ffc6a3" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="moon-ink" x2=".65" y2="1">
+          <stop stop-color="#fff6cf"/><stop offset="1" stop-color="#edb982"/>
+        </linearGradient>
+        <linearGradient id="far-snow" x2="0" y2="1">
+          <stop stop-color="#a6abc5"/><stop offset="1" stop-color="#525e89"/>
+        </linearGradient>
+        <linearGradient id="near-snow" x2=".15" y2="1">
+          <stop stop-color="#dbe0ed"/><stop offset=".48" stop-color="#a5b5d5"/><stop offset="1" stop-color="#5b6b9a"/>
+        </linearGradient>
+        <linearGradient id="front-snow" x2=".4" y2="1">
+          <stop stop-color="#e4e9f5"/><stop offset="1" stop-color="#7586b3"/>
+        </linearGradient>
+        <linearGradient id="marzipan" x2="0" y2="1">
+          <stop stop-color="#f3d4ae"/><stop offset=".55" stop-color="#d7a985"/><stop offset="1" stop-color="#9d7391"/>
+        </linearGradient>
+        <linearGradient id="icing" x2=".3" y2="1">
+          <stop stop-color="#fffbeb"/><stop offset=".58" stop-color="#f5e6eb"/><stop offset="1" stop-color="#d1c9e3"/>
+        </linearGradient>
+        <linearGradient id="window-light" x2="0" y2="1">
+          <stop stop-color="#fff2a8"/><stop offset=".65" stop-color="#ffc373"/><stop offset="1" stop-color="#ee8958"/>
+        </linearGradient>
+        <radialGradient id="lantern-pool">
+          <stop stop-color="#ffe1a2" stop-opacity=".56"/>
+          <stop offset="1" stop-color="#ffdcab" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="spruce-ink" x2="1" y2=".85">
+          <stop stop-color="#527d7d"/><stop offset="1" stop-color="#2d405b"/>
+        </linearGradient>
+        <linearGradient id="spruce-snow" x2=".85" y2="1">
+          <stop stop-color="#e1ebed"/><stop offset="1" stop-color="#91a9bd"/>
+        </linearGradient>
+        <linearGradient id="smoke-ink" x2="0" y2="1">
+          <stop stop-color="#d0cee8" stop-opacity="0"/>
+          <stop offset="1" stop-color="#e2def1" stop-opacity=".58"/>
+        </linearGradient>
+        <pattern id="cane-stripes" width="10" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+          <path fill="#fcf2e6" d="M0 0h10v12H0z"/><path fill="#c95365" d="M0 0h10v5H0z"/>
+        </pattern>
+        <filter id="warm-glow" x="-80%" y="-75%" width="260%" height="250%">
+          <feGaussianBlur stdDeviation="4"/>
+        </filter>
+
+        <g id="star"><path d="M0-7Q1-1 7 0 1 1 0 7-1 1-7 0-1-1 0-7Z"/></g>
+        <g id="moon">
+          <circle r="120" fill="url(#moon-halo)"/>
+          <circle r="44" fill="url(#moon-ink)"/>
+          <path d="M-44 1A44 44 0 0 0 37 24 44 44 0 0 1-44 1Z" fill="#c08774" opacity=".29"/>
+          <g fill="#bf897c" opacity=".27">
+            <ellipse cx="-16" cy="11" rx="11" ry="8"/><ellipse cx="12" cy="-16" rx="9" ry="6"/>
+            <ellipse cx="21" cy="11" rx="5" ry="4"/><ellipse cx="-7" cy="-24" rx="4" ry="3"/>
+            <ellipse cx="2" cy="25" rx="6" ry="4"/>
+          </g>
+          <path d="M-34-17q11-23 35-21" fill="none" stroke="#fff8d9" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+        </g>
+        <g id="ridge-pine">
+          <path d="M-2-7v7h4v-7l14 1L9-17l5 1L6-27l3 1L0-43l-9 17 3-1-8 11 5-1-7 11Z"/>
+        </g>
+        <g id="pine">
+          <ellipse cx="4" cy="-1" rx="47" ry="8" fill="#414c77" opacity=".26"/>
+          <path d="M-5-21h10v21H-5z" fill="#684b59"/>
+          <path d="M0-121Q-11-97-27-81l10-2q-11 23-25 33l14-3q-10 20-25 31 11 4 24 0 12 9 29 4 22 6 31-3l22-1Q36-38 28-54l14 3Q26-68 17-83l10 2Q11-100 0-121Z" fill="url(#spruce-ink)"/>
+          <path d="M0-123Q-10-102-27-82q12 3 24-4 11 9 30 5Q12-97 0-123ZM-16-82Q-25-64-42-51q12 4 29-5 13 10 25 1 16 8 30 4Q26-64 17-82q-2 14-16 13-13 4-17-13ZM-28-52Q-39-34-53-22q14 4 29-5 9 9 24 2 14 7 27-2 13 7 26 5Q39-35 28-53q-8 13-24 13-24 1-32-12Z" fill="url(#spruce-snow)"/>
+          <path d="M0-122q-6 17-15 25M-29-63l-7 8m6 15-10 11" fill="none" stroke="#f5f5f4" stroke-linecap="round" stroke-width="2.5" opacity=".65"/>
+        </g>
+        <g id="garland-pine">
+          <use href="#pine"/>
+          <path d="M-18-70q15 7 32-1M-32-46q22 8 61-3M-40-29q30 8 77-1" fill="none" stroke="#f7ce94" stroke-width="1.7"/>
+          <g fill="#ffe3a3">
+            <circle cx="-13" cy="-68" r="2.5"/><circle cx="7" cy="-68" r="2.5"/><circle cx="-28" cy="-44" r="2.5"/>
+            <circle cx="-4" cy="-43" r="2.5"/><circle cx="23" cy="-47" r="2.5"/><circle cx="-36" cy="-28" r="2.5"/>
+            <circle cx="-10" cy="-25" r="2.5"/><circle cx="14" cy="-26" r="2.5"/><circle cx="32" cy="-29" r="2.5"/>
+          </g>
+          <use href="#star" transform="translate(0 -125) scale(.95)" fill="#ffe3a3"/>
+        </g>
+        <g id="drift">
+          <path d="M-39 2Q-31-7-20-6-9-18 8-13 20-15 30-6 42-5 47 1 20 7 0 5-31 8-39 2Z" fill="url(#front-snow)"/>
+          <path d="M-28-2q8-4 15-4Q1-17 19-10" fill="none" stroke="#eef0f8" stroke-linecap="round" stroke-width="2" opacity=".8"/>
+        </g>
+        <g id="mint">
+          <circle r="11" fill="#fff1df"/>
+          <path d="M0 0Q-3-5 0-11a11 11 0 0 1 6 2Q0-7 0 0ZM0 0q5-3 11 0a11 11 0 0 1-2 6Q7 0 0 0ZM0 0q3 5 0 11a11 11 0 0 1-6-2Q0 7 0 0ZM0 0q-5 3-11 0a11 11 0 0 1 2-6Q-7 0 0 0Z" fill="var(--candy,#c95365)"/>
+          <circle r="11" fill="none" stroke="#fff3e4" stroke-width="1.4"/>
+        </g>
+        <g id="candy-cane">
+          <path d="M0 0v-30a7 7 0 0 1 14 0v3" fill="none" stroke="#9b5168" stroke-width="8" stroke-linecap="round"/>
+          <path d="M0-1v-30a7 7 0 0 1 14 0v3" fill="none" stroke="url(#cane-stripes)" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <g id="chimney">
+          <path d="M0 0v-36h19v31" fill="#86515a"/><path d="M12-36h7v31l-7 3Z" fill="#653849"/>
+          <path d="M1-28h10m1 8h7M0-14h11" fill="none" stroke="#ba766c" stroke-width="1.5"/>
+          <path d="M-3-36q7-5 14-1 8-3 11 1v4H-3Z" fill="url(#icing)"/>
+        </g>
+        <g id="smoke">
+          <path class="smoke" d="M8-37C-1-45 4-54 14-61c11-7 10-13 2-20-8-8-5-17 9-23-5 10-1 14 5 20 15 14 5 26-8 32-7 4-9 10-8 15Z" fill="url(#smoke-ink)"/>
+        </g>
+        <g id="gumdrop">
+          <path d="M-9 4Q-12 2-8-6q8-13 16 0 4 8 1 10Z" fill="var(--candy,#c95365)"/>
+          <path d="M-5-4l1-2m7 0 .8 1.4M0 0h.1" stroke="#fff0dd" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+        </g>
+        <g id="gum-window">
+          <path d="M-15 15v-15a15 15 0 0 1 30 0v15Z" fill="var(--candy,#c95365)" stroke="#fff1dc" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M-10 11V0a10 10 0 0 1 20 0v11Z" fill="url(#window-light)"/>
+          <path d="M-10 11V0a10 10 0 0 1 20 0v11Z" fill="#ffbf77" filter="url(#warm-glow)" opacity=".57"/>
+          <path d="M0-9v20m-10-10h20" stroke="#ae674c" stroke-width="2"/>
+          <path d="M-13 15h26" stroke="#fff3e5" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        <g id="portal">
+          <path d="M-14 0v-29a14 14 0 0 1 28 0V0Z" fill="#754253" stroke="#f9eadb" stroke-width="2.7"/>
+          <path d="M-9-2v-26a9 9 0 0 1 18 0v26Z" fill="var(--roof,#865069)"/>
+          <path d="M-5-20v-7a5 5 0 0 1 10 0v7Z" fill="url(#window-light)"/>
+          <path d="M0-32v11m-4-5h8" stroke="#ad6e51" stroke-width="1.3"/>
+          <circle cx="5" cy="-10" r="1.6" fill="#ffd389"/>
+          <path d="M-19 0h38l5 5h-48Z" fill="url(#icing)"/>
+        </g>
+        <g id="porch">
+          <path d="M-27-1v-29h6v29m42 0v-29h6v29" fill="url(#cane-stripes)" stroke="#b97670" stroke-width=".7"/>
+          <path d="M-32-29l12-17h40l12 17Z" fill="var(--roof,#865069)" stroke="#78485c" stroke-width="1.5"/>
+          <path d="M-27-37q7-5 13-3 16-3 30-1 9-1 14 6l4 6q-4 4-10 2-5 1-6 5-4 2-6-3-5-3-10 0-4 3-8 0-4-2-10 0-5 6-8 0-7 1-11-3Z" fill="url(#icing)"/>
+        </g>
+        <g id="gable">
+          <ellipse cx="1" cy="2" rx="91" ry="14" fill="#51517c" opacity=".25"/>
+          <ellipse cy="5" rx="72" ry="21" fill="url(#lantern-pool)"/>
+          <use href="#smoke" x="46" y="-100"/>
+          <use href="#chimney" x="46" y="-100"/>
+          <path d="M-68 0v-76L-11-134l68 52v82Z" fill="var(--cookie,#bc7956)" stroke="#7b4b52" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M57 0v-82l24-7v76Z" fill="var(--side,#9b5851)" stroke="#744858" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M-65-76L-9-132 53-79l-63-31Z" fill="#592f48" opacity=".2"/>
+          <path d="M-80-78-12-149 26-154l67 66-21 9-26-17-58-41-56 62Z" fill="var(--roof,#865069)" stroke="#703d53" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M-75-82-14-149q6-7 13-5 14-2 27-1 6 0 11 5l57 58q5 6-2 8-4 0-10-4-4 8-10 3l-9-8q-5-4-5 3-5 5-10-4L-9-141l-11 11q-9 2-8 8 2 8-7 7-5 0-10 8 1 6-6 7-8-1-10 6 0 7-8 7-8 0-12 9-6 5-9-1Z" fill="url(#icing)"/>
+          <path d="M-70-88l56-59q6-6 15-4l23-1m13 4 33 33" fill="none" stroke="#fffdf3" stroke-width="2.8" stroke-linecap="round"/>
+          <use href="#mint" x="-9" y="-99" transform="rotate(11 -9 -99)"/>
+          <path d="M-56-71q5 0 8 4m66 0q4-4 10-4m-83 59h7m82 0h9m21-42 10-4m-10 26 10-4" fill="none" stroke="#f4c398" stroke-opacity=".68" stroke-width="2.1" stroke-linecap="round"/>
+          <use href="#gum-window" x="-45" y="-38"/>
+          <use href="#gum-window" x="34" y="-38"/>
+          <use href="#portal" x="-5"/>
+          <use href="#porch" x="-5"/>
+          <use href="#gumdrop" transform="translate(-54 -5) scale(.7)"/>
+          <use href="#gumdrop" transform="translate(42 -4) scale(.65)"/>
+          <use href="#drift" transform="translate(67 0) scale(.52)"/>
+          <use href="#drift" transform="translate(-69 1) scale(.45)"/>
+        </g>
+        <g id="lodge">
+          <ellipse cx="5" cy="2" rx="110" ry="16" fill="#51517c" opacity=".27"/>
+          <ellipse cy="7" rx="79" ry="23" fill="url(#lantern-pool)"/>
+          <use href="#smoke" x="-51" y="-85"/>
+          <use href="#chimney" x="-51" y="-85"/>
+          <path d="M-92-64h159V0H-92Z" fill="var(--cookie,#ad694f)" stroke="#724653" stroke-width="2.4"/>
+          <path d="M67-64l27-14v62L67 0Z" fill="var(--side,#864b51)" stroke="#724653" stroke-width="2.4"/>
+          <path d="M-105-63l26-40L58-111l44 32-30 16-143 4Z" fill="var(--roof,#855065)" stroke="#724653" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M-102-66l22-36q4-6 13-5l116-8q9 0 16 5l37 28q3 5-3 7-4 0-11-4-8 0-10 5-4 4-10 1-8-2-10 3-1 5-7 5l-87 4q-6-2-9 3-6 4-10 0-6-4-12 0-3 7-9 3-4-6-11-2-10 6-18-1Z" fill="url(#icing)"/>
+          <path d="M-91-82l12-19q3-3 10-3l116-8q8-1 16 4l19 14" fill="none" stroke="#fffdf3" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M-26 0v-59l41-38 43 38V0Z" fill="var(--cookie,#ad694f)" stroke="#794955" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M-35-59l48-45q4-3 9 0l45 44q3 5-3 7-6 1-11-5-3 6-8 0L17-89-8-67q-5 2-5 7-2 5-7 2-5-1-9 4-6 2-6-5Z" fill="url(#icing)"/>
+          <use href="#mint" transform="translate(16 -69) scale(.76) rotate(-13)"/>
+          <use href="#gum-window" x="-58" y="-34"/>
+          <use href="#gum-window" transform="translate(76 -34) skewY(-22) scale(.52 .8)"/>
+          <path d="M-83-10h14m12 0h17m100-9 4-2" fill="none" stroke="#f4c398" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+          <use href="#portal" x="16"/>
+          <use href="#porch" x="16"/>
+          <use href="#gumdrop" transform="translate(-78 -2) scale(.72)"/>
+          <use href="#gumdrop" transform="translate(-40 -3) scale(.55)"/>
+          <use href="#drift" transform="translate(68 1) scale(.72)"/>
+          <use href="#drift" transform="translate(-89 1) scale(.47)"/>
+        </g>
+        <g id="lamppost">
+          <ellipse cy="2" rx="31" ry="11" fill="url(#lantern-pool)"/>
+          <path d="M0 0v-42" stroke="#654c68" stroke-width="4"/>
+          <path d="M-8-43h16l-2 15H-6Z" fill="url(#window-light)" stroke="#795166" stroke-width="2"/>
+          <circle cy="-35" r="8" fill="#ffc37d" filter="url(#warm-glow)" opacity=".72"/>
+          <path d="m-10-43 10-8 10 8zm3 17h14M-5 0H5" fill="#735068" stroke="#735068" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+          <path d="M1-43v15" stroke="#955a61" stroke-width="1.4"/>
+          <path d="M-8-45 0-51l8 6" stroke="#f3e8ec" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </g>
+        <g id="gingerbread">
+          <path d="M-7-30c-1-3-5-6-9-5-5 0-7 4-3 8l11 9-4 14c-1 5 6 7 9 3l4-9 4 9c3 4 10 1 8-4L9-18l10-10c4-4 0-9-4-7l-6 4c4-3 6-7 6-11a14 14 0 0 0-28 0c0 5 2 9 6 12Z" fill="#c98356" stroke="#774853" stroke-width="2" stroke-linejoin="round"/>
+          <path d="m-18-31 4 4m31-4-4 4M-10-7l6 3m10 0 5-3M-6-40q6 7 12 0" fill="none" stroke="#fff1d7" stroke-width="2" stroke-linecap="round"/>
+          <path d="M-4-45h.1m8 0h.1" stroke="#57364d" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="m-7-29 7 3 7-3v7l-7-3-7 3Z" fill="#8e4e67"/>
+          <circle cx="1" cy="-17" r="1.6" fill="#fff1d7"/>
+          <circle cx="1" cy="-12" r="1.6" fill="#fff1d7"/>
+        </g>
+      </defs>
+    </svg>
+
+    <div class="art" aria-hidden="true">
+      <svg class="art-wide" viewBox="0 0 1440 870" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#f9dfad" opacity=".83">
+          <use href="#star" x="226" y="194"/><use href="#star" x="339" y="264" transform="rotate(15 339 264)"/>
+          <use href="#star" transform="translate(1171 287) scale(.73)"/><use href="#star" transform="translate(1042 149) scale(.62)"/>
+          <use href="#star" transform="translate(1291 117) scale(.55)"/><use href="#star" transform="translate(164 320) scale(.52)"/>
+          <use href="#star" transform="translate(431 130) scale(.47)"/>
+          <path d="M100 227h1m26-69h1m66 105h1m134-143h1m54 210h1m35-108h1m97-139h1m448 23h1m25 192h1m32-67h1m104 109h1m22-219h1m104 53h1m31 75h1m36 79h1m42-119h1m-1101 90h1" stroke="#e5dbef" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M299 185h1m120 109h1m-187 57h1m755-124h1m177-55h1m154-8h1m-1038 69h1m84-58h1m29 169h1m707-114h1m85 35h1m103 44h1" stroke="#d5c7e1" stroke-width="1.35" stroke-linecap="round"/>
+        </g>
+        <use href="#moon" x="1152" y="199"/>
+        <path d="M-20 476Q55 416 124 411t135 4q63-71 158-69 114-1 202 97 77-23 145-16 113-61 185-61 92-4 163 53 74-53 149-45 92 8 194 93v121H-20Z" fill="#4d537d"/>
+        <path d="M-18 473q84-52 143-55 54-7 136 4 78-74 159-69 91 2 181 83M792 420q105-51 163-47 85 2 159 53 81-51 146-45 86 8 193 90" fill="none" stroke="#727399" stroke-width="2" opacity=".56"/>
+        <path d="M-10 501Q174 431 328 477 484 421 626 480 804 433 964 478 1117 424 1247 466 1348 452 1450 484v127H-10Z" fill="#6b7299"/>
+        <g fill="#444d77" opacity=".83">
+          <use href="#ridge-pine" x="57" y="500"/><use href="#ridge-pine" x="81" y="491"/>
+          <use href="#ridge-pine" transform="translate(113 485) scale(1.24)"/><use href="#ridge-pine" x="140" y="490"/>
+          <use href="#ridge-pine" x="161" y="490"/><use href="#ridge-pine" x="209" y="493"/>
+          <use href="#ridge-pine" x="278" y="500"/><use href="#ridge-pine" x="304" y="500"/>
+          <use href="#ridge-pine" transform="translate(364 478) scale(.82)"/><use href="#ridge-pine" x="391" y="477"/>
+          <use href="#ridge-pine" transform="translate(560 489) scale(1.21)"/><use href="#ridge-pine" x="583" y="493"/>
+          <use href="#ridge-pine" transform="translate(605 495) scale(.83)"/><use href="#ridge-pine" x="644" y="489"/>
+          <use href="#ridge-pine" x="827" y="487"/><use href="#ridge-pine" x="850" y="482"/>
+          <use href="#ridge-pine" x="1009" y="482"/><use href="#ridge-pine" x="1033" y="483"/>
+          <use href="#ridge-pine" transform="translate(1194 474) scale(1.14)"/><use href="#ridge-pine" x="1216" y="473"/>
+          <use href="#ridge-pine" x="1240" y="481"/><use href="#ridge-pine" transform="translate(1296 486) scale(1.15)"/>
+          <use href="#ridge-pine" x="1321" y="492"/><use href="#ridge-pine" x="1341" y="497"/><use href="#ridge-pine" x="1394" y="495"/>
+        </g>
+        <path d="M-16 514Q112 467 222 490t232-10q106-29 236 13 107-24 236-7 109-28 211-1 125-36 319 29v356H-16Z" fill="url(#far-snow)"/>
+        <path d="M-15 575q180-59 335-41 184 25 320-19 105-27 202 1 93 24 223-5 182-38 392 66v294H-15Z" fill="url(#near-snow)"/>
+        <path d="M-10 677q156-96 314-77 147 21 266 6 178-22 329-14 189 8 309 18 108 10 246 80v180H-10Z" fill="url(#front-snow)"/>
+        <path d="M707 506q56-6 75 11 9 9-22 20-41 16-39 33 2 16 65 35 105 33 83 73-19 34-107 62-65 21-77 48-16 34 157 82H595q-79-43-47-84 31-38 141-73 44-14 72-30 53-28-6-49-87-34-88-58-3-22 58-48 31-14-18-22Z" fill="url(#marzipan)"/>
+        <path d="M706 507q52-7 76 10m-23 22q-60 27-28 47m51 18q109 36 85 76-19 30-80 51m-101 55q-12 20 32 45m-159-60q32-30 114-52m59-96q-63-27-64-46" fill="none" stroke="#f7e8df" stroke-width="4" stroke-linecap="round" opacity=".69"/>
+        <g fill="none" stroke="#9e7280" stroke-width="2" opacity=".39" stroke-linecap="round">
+          <path d="m726 550 6 1m-34 29 7 2m26 34 9 3m46 13 12 2m23 33 13-3m-114 56 18-3m37-15 10-1m-169 66 15-4m-23 39 15 2m51-1 16 4m-45 37 18 4m55-4 13 6"/>
+        </g>
+        <g fill="none" stroke="#f0edf6" stroke-linecap="round" opacity=".58">
+          <path stroke-width="3" d="M32 607q85-43 207-35m-73 65q49-16 98-12m126-44q96-5 164-26m437 2q114-21 227-4m-210 53q80 7 130 7m126-25q82 16 147 51M41 734q81-35 161-41m-13 80q131-31 223-23m530-9q99-39 222-29m-21 28q95 0 184 34"/>
+          <path stroke-width="1.6" d="m103 551 18-4m29-5 9-2m135 39 23 2m167 62 33-2m-99 59 17 1m-78 91 31-2m578-120 17 1m66 7 40 4m168-44 18 3m-50 149 32 6"/>
+        </g>
+        <use href="#pine" transform="translate(87 591) scale(.92)"/>
+        <use href="#pine" transform="translate(157 568) scale(.68)"/>
+        <use href="#pine" transform="translate(338 551) scale(.62)"/>
+        <use href="#pine" transform="translate(597 532) scale(.58)"/>
+        <use href="#pine" transform="translate(817 529) scale(.54)"/>
+        <use href="#pine" transform="translate(1008 543) scale(.63)"/>
+        <use href="#pine" transform="translate(1212 562) scale(.84)"/>
+        <use href="#pine" transform="translate(1352 621) scale(1.02)"/>
+        <use href="#pine" transform="translate(1290 580) scale(.61)"/>
+        <use href="#lodge" class="sugar-cookie" transform="translate(479 557) scale(.95)"/>
+        <use href="#gable" class="berry-cookie" transform="translate(934 566) scale(.94)"/>
+        <use href="#lamppost" transform="translate(636 557) scale(.67)"/>
+        <use href="#lamppost" transform="translate(814 573) scale(.69)"/>
+        <use href="#gable" class="peppermint-cookie" transform="translate(276 675) scale(1.28)"/>
+        <use href="#lodge" class="pistachio-cookie" transform="translate(1108 677) scale(1.23)"/>
+        <use href="#garland-pine" transform="translate(538 673) scale(1.06)"/>
+        <use href="#lamppost" transform="translate(919 655) scale(.96)"/>
+        <use href="#pine" transform="translate(1288 680) scale(.91)"/>
+        <use href="#pine" transform="translate(57 704) scale(1.19)"/>
+        <use href="#pine" transform="translate(120 697) scale(.68)"/>
+        <use href="#pine" transform="translate(1412 763) scale(1.51)"/>
+        <use href="#pine" transform="translate(16 806) scale(1.49)"/>
+        <use href="#drift" transform="translate(93 733) scale(1.26)"/>
+        <use href="#drift" transform="translate(370 752) scale(1.1)"/>
+        <use href="#drift" transform="translate(976 744) scale(1.22)"/>
+        <use href="#drift" transform="translate(1297 724) scale(1.08)"/>
+        <use href="#drift" transform="translate(1409 791) scale(1.42)"/>
+        <use href="#candy-cane" transform="translate(399 698) rotate(11) scale(.74)"/>
+        <use href="#candy-cane" transform="translate(1023 704) rotate(-10) scale(-.87 .87)"/>
+        <use href="#candy-cane" transform="translate(1249 684) rotate(9) scale(.74)"/>
+        <use href="#candy-cane" transform="translate(650 688) rotate(-11)"/>
+        <g class="ginger-spot" transform="translate(786 714) scale(.94)">
+          <ellipse cy="2" rx="18" ry="4.5" fill="#895b6e" opacity=".45"/>
+          <g class="ginger-hop"><use href="#gingerbread"/></g>
+        </g>
+      </svg>
+
+      <svg class="art-portrait" viewBox="0 62 420 690" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#f9dfad" opacity=".8" transform="translate(0 62)">
+          <use href="#star" transform="translate(45 172) scale(.67)"/><use href="#star" transform="translate(358 190) scale(.58)"/>
+          <use href="#star" transform="translate(96 247) scale(.65)"/><use href="#star" transform="translate(311 128) scale(.5)"/>
+          <path d="M30 242h1m22-20h1m27-72h1m27 133h1m106-17h1m30-37h1m33 14h1m93-18h1m-99-63h1m59 109h1m65-114h1" stroke="#e5dbef" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <use href="#moon" transform="translate(337 257) scale(.58)"/>
+        <path d="M-5 397q50-30 86-30 49-56 90-43 27 6 57 33 51-49 88-39 42 7 110 66v188H-5Z" fill="#4d537d"/>
+        <path d="M-6 398q53-30 87-27 50-54 88-43 29 7 58 34m1-2q53-47 88-37 45 8 111 66" fill="none" stroke="#727399" opacity=".53" stroke-width="1.7"/>
+        <path d="M-5 421q56-52 125-34 58-23 125 8 60-30 105-8 45-5 77 22v176H-5Z" fill="#747ca0"/>
+        <g fill="#4d567d">
+          <use href="#ridge-pine" x="21" y="421"/><use href="#ridge-pine" transform="translate(47 405) scale(.73)"/>
+          <use href="#ridge-pine" transform="translate(69 405) scale(.58)"/><use href="#ridge-pine" transform="translate(192 406) scale(.82)"/>
+          <use href="#ridge-pine" transform="translate(213 410) scale(.68)"/><use href="#ridge-pine" transform="translate(351 407) scale(.74)"/>
+          <use href="#ridge-pine" x="385" y="409"/><use href="#ridge-pine" transform="translate(403 413) scale(.65)"/>
+        </g>
+        <path d="M-5 427q56-27 123-24 69-14 141 6 88-22 167 14v329H-5Z" fill="url(#far-snow)"/>
+        <path d="M-5 480q76-26 144-11 60 14 121-2 80-16 165 17v268H-5Z" fill="url(#near-snow)"/>
+        <path d="M-5 562q68-33 159-19 80 5 150-5 56-4 122 20v194H-5Z" fill="url(#front-snow)"/>
+        <path d="M224 419q44-4 40 13-2 10-35 20-40 13-31 25 10 11 43 26 60 24 32 51-16 14-48 26-43 17-27 39 20 26 112 71l123 62H256q-123-102-125-124-5-30 54-58 44-20 39-33-3-10-43-27-47-20-28-39 10-12 58-26 53-15 13-26Z" fill="url(#marzipan)"/>
+        <path d="M223 420q34-4 41 7m-34 25q-46 15-28 29m43 24q52 25 29 48-12 10-33 19m-42 44q11 19 39 34m-99-52q12-14 43-28m1-61q-47-19-32-37" fill="none" stroke="#f8e9e3" stroke-width="2.8" stroke-linecap="round" opacity=".75"/>
+        <path d="m191 480 5 2m-20 13 4 2m40 20 8 4m15 30 7-3m-65 43 7-4m-40 36 12 1m38 18 12 4m-22 15 8 4" fill="none" stroke="#a67b81" stroke-width="1.8" stroke-linecap="round" opacity=".43"/>
+        <path d="M-8 504q48-16 92-8m-59 32q54-12 86-8m179 8q54-10 106-2M2 615q58-25 122-19m153 15q53-9 100 10" fill="none" stroke="#f0edf6" stroke-width="2.6" stroke-linecap="round" opacity=".67"/>
+        <use href="#pine" transform="translate(21 463) scale(.57)"/>
+        <use href="#pine" transform="translate(168 435) scale(.43)"/>
+        <use href="#pine" transform="translate(371 466) scale(.68)"/>
+        <use href="#lodge" class="sugar-cookie" transform="translate(98 464) scale(.66)"/>
+        <use href="#gable" class="berry-cookie" transform="translate(315 473) scale(.66)"/>
+        <use href="#lamppost" transform="translate(157 466) scale(.53)"/>
+        <use href="#lamppost" transform="translate(259 471) scale(.52)"/>
+        <use href="#gable" class="peppermint-cookie" transform="translate(83 568) scale(.8)"/>
+        <use href="#lodge" class="pistachio-cookie" transform="translate(325 562) scale(.72)"/>
+        <use href="#garland-pine" transform="translate(163 525) scale(.55)"/>
+        <use href="#pine" transform="translate(-2 589) scale(.72)"/>
+        <use href="#pine" transform="translate(402 597) scale(.77)"/>
+        <use href="#lamppost" transform="translate(226 572) scale(.61)"/>
+        <use href="#drift" transform="translate(61 606) scale(.71)"/>
+        <use href="#drift" transform="translate(347 601) scale(.79)"/>
+        <use href="#candy-cane" transform="translate(124 581) rotate(12) scale(.53)"/>
+        <use href="#candy-cane" transform="translate(278 578) rotate(-11) scale(-.53 .53)"/>
+        <g transform="translate(194 596) scale(.66)">
+          <ellipse cy="2" rx="18" ry="4.5" fill="#895b6e" opacity=".45"/>
+          <g class="ginger-hop"><use href="#gingerbread"/></g>
+        </g>
+      </svg>
+    </div>
+    <canvas class="snow" aria-hidden="true"></canvas>
+
+    <header class="masthead">
+      <div class="postmark">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" opacity=".62"/>
+          <path d="m11 21 9-8 9 8m-16-1v8h14v-8m-9 8v-6h4v6M20 8v3m-1.5-1.5h3m-13 6v3m-1.5-1.5h3m21.5-3v3m-1.5-1.5h3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div><strong>Guildmas</strong><span>Winter postcards</span></div>
+      </div>
+      <p class="edition"><span>Postcard</span><strong>No. 01</strong></p>
+    </header>
+
+    <div class="intro">
+      <p class="eyebrow"><span></span> A powdered-sugar night <span></span></p>
+      <h1 id="village-title">Gingerbread <em>Village</em></h1>
+      <p class="subtitle">Four warm windows in the middle of winter.</p>
+      <p class="visually-hidden">Four candy cottages glow under a winter moon. A winding road runs between snowy pines, past a little gingerbread villager.</p>
+    </div>
+
+    <div class="controls">
+      <button class="shake" type="button" id="shake" aria-describedby="shake-hint" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v18M4.2 7.5l15.6 9m0-9-15.6 9M9 5l3 3 3-3m-6 14 3-3 3 3M4.5 11l4-1-.7-4m8.4 12-.7-4 4-1m0-2-4-1 .7-4m-8.4 12 .7-4-4-1"/>
+        </svg>
+        Shake the snow globe
+      </button>
+      <p id="shake-hint" hidden>Or tap anywhere in the village</p>
+      <p class="visually-hidden" id="shake-status" role="status"></p>
+    </div>
+
+    <footer class="colophon">
+      <span class="location"><span aria-hidden="true">✧</span> The Sugar Pines</span>
+      <button class="motion-toggle" id="motion-toggle" type="button" hidden>Pause motion</button>
+      <span class="season">The Guildmas collection</span>
+    </footer>
+  </main>
+</body>
+</html>
